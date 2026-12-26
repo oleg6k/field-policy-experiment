@@ -1,0 +1,39 @@
+{
+ "conditions hold": {
+  "orderings": 60,
+  "finalRows": 1
+ },
+ "allowed statuses list only the direct predecessor": {
+  "orderings": 60,
+  "finalRows": 2
+ },
+ "lifecycle with a cycle (processing, on hold, processing)": {
+  "orderings": 60,
+  "finalRows": 2
+ },
+ "events name two alternative ends (completed and failed)": {
+  "orderings": 60,
+  "finalRows": 2
+ },
+ "sources disagree about an IMMUTABLE value": {
+  "orderings": 60,
+  "finalRows": 2
+ },
+ "events disagree about a SET_ONCE value": {
+  "orderings": 60,
+  "finalRows": 2
+ },
+ "MUTABLE field follows the MONOTONIC field": {
+  "orderings": 60,
+  "finalRows": 1
+ },
+ "MUTABLE field takes the last write": {
+  "orderings": 60,
+  "finalRows": 3
+ },
+ "generated": {
+  "records": 1000,
+  "orderingsEach": 20,
+  "diverged": 0
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "field-policy-experiment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Field mutation policies: deriving the write path of an entity, and what happens without it (PostgreSQL experiment)",
+  "license": "MIT",
+  "scripts": {
+    "start": "tsx src/run-all.ts 5 1000",
+    "derive": "tsx src/print.ts",
+    "typecheck": "tsc --noEmit",
+    "converge": "tsx src/convergence.ts",
+    "refuse-or-merge": "tsx src/refuse-or-merge.ts",
+    "audit-cases": "tsx src/audit-cases.ts",
+    "audit-injected": "tsx src/audit-injected.ts",
+    "shipment": "tsx src/shipment-experiment.ts 5 1000"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

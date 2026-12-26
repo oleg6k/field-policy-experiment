@@ -1,0 +1,222 @@
+{
+ "cases": {
+  "late event: processing from 10:05 arrives after completed from 10:07": {
+   "B_overwrite_upsert": {
+    "correct": false,
+    "refused": [],
+    "row": {
+     "status": "processing",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1005,
+     "amount": 1500
+    }
+   },
+   "E_guarded_upsert": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1007,
+     "amount": 1500
+    }
+   },
+   "B_overwrite_upsert+trigger": {
+    "correct": true,
+    "refused": [
+     "column source_updated_at is MONOTONIC"
+    ],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1007,
+     "amount": 1500
+    }
+   },
+   "B_overwrite_upsert+merge_trigger": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1007,
+     "amount": 1500
+    }
+   },
+   "E_guarded_upsert+merge_trigger": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1007,
+     "amount": 1500
+    }
+   },
+   "D_derived_upsert": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1007,
+     "amount": 1500
+    }
+   }
+  },
+  "compact callback: completed from 10:08 without identifier after processing from 10:05": {
+   "B_overwrite_upsert": {
+    "correct": false,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": null,
+     "address": null,
+     "at": 1008,
+     "amount": 1500
+    }
+   },
+   "E_guarded_upsert": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1008,
+     "amount": 1500
+    }
+   },
+   "B_overwrite_upsert+trigger": {
+    "correct": false,
+    "refused": [
+     "column txid is SET_ONCE"
+    ],
+    "row": {
+     "status": "processing",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1005,
+     "amount": 1500
+    }
+   },
+   "B_overwrite_upsert+merge_trigger": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1008,
+     "amount": 1500
+    }
+   },
+   "E_guarded_upsert+merge_trigger": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1008,
+     "amount": 1500
+    }
+   },
+   "D_derived_upsert": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1008,
+     "amount": 1500
+    }
+   }
+  },
+  "delayed complete event: compact completed from 10:08 arrives before completed from 10:07": {
+   "B_overwrite_upsert": {
+    "correct": false,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1007,
+     "amount": 1500
+    }
+   },
+   "E_guarded_upsert": {
+    "correct": false,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": null,
+     "address": "addr",
+     "at": 1008,
+     "amount": 1500
+    }
+   },
+   "B_overwrite_upsert+trigger": {
+    "correct": false,
+    "refused": [
+     "column payment_address is SET_ONCE"
+    ],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1007,
+     "amount": 1500
+    }
+   },
+   "B_overwrite_upsert+merge_trigger": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1008,
+     "amount": 1500
+    }
+   },
+   "E_guarded_upsert+merge_trigger": {
+    "correct": false,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": null,
+     "address": "addr",
+     "at": 1008,
+     "amount": 1500
+    }
+   },
+   "D_derived_upsert": {
+    "correct": true,
+    "refused": [],
+    "row": {
+     "status": "completed",
+     "txid": "9f3c",
+     "address": "addr",
+     "at": 1008,
+     "amount": 1500
+    }
+   }
+  }
+ },
+ "manual": {
+  "B_overwrite_upsert+trigger": "refused: column crypto_amount is IMMUTABLE",
+  "B_overwrite_upsert+merge_trigger": "no error, amount is 1500"
+ },
+ "manualStatus": {
+  "B_overwrite_upsert+trigger": "refused: column status is CONTROLLED_MUTABLE",
+  "B_overwrite_upsert+merge_trigger": "no error, status is completed"
+ }
+}

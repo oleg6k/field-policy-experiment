@@ -1,0 +1,458 @@
+{
+ "full-without-map": [
+  {
+   "statement": "01.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "02.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "03.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "04.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "05.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "06.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "07.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "08.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "09.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "10.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  }
+ ],
+ "short-with-map": [
+  {
+   "statement": "01.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "02.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "03.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "04.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "05.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "06.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "07.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "08.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "09.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "10.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  }
+ ],
+ "short-without-map": [
+  {
+   "statement": "01.sql",
+   "scattered": [
+    788,
+    799,
+    782
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    800,
+    784,
+    786
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "02.sql",
+   "scattered": [
+    788,
+    799,
+    782
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    800,
+    784,
+    786
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "03.sql",
+   "scattered": [
+    788,
+    799,
+    782
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    800,
+    784,
+    786
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "04.sql",
+   "scattered": [
+    788,
+    799,
+    782
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    800,
+    784,
+    786
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "05.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "06.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "07.sql",
+   "scattered": [
+    788,
+    799,
+    782
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    800,
+    784,
+    786
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "08.sql",
+   "scattered": [
+    788,
+    799,
+    782
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    800,
+    784,
+    786
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "09.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  },
+  {
+   "statement": "10.sql",
+   "scattered": [
+    1000,
+    1000,
+    1000
+   ],
+   "scattered_entities": 1000,
+   "burst": [
+    1000,
+    1000,
+    1000
+   ],
+   "burst_entities": 1000
+  }
+ ]
+}

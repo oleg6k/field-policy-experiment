@@ -1,0 +1,91 @@
+{
+ "transactions": 5000,
+ "baseline": {
+  "finished": {
+   "rows": 4137,
+   "named": {
+    "incomplete": 149
+   }
+  },
+  "stuck": {
+   "rows": 113,
+   "named": {
+    "not finished": 113
+   }
+  },
+  "recent": {
+   "rows": 750,
+   "named": {}
+  }
+ },
+ "injected": [
+  {
+   "error": "status reset to pending for a retry",
+   "rows": 100,
+   "named": 100,
+   "as": {
+    "impossible": 91,
+    "not finished": 9
+   }
+  },
+  {
+   "error": "status moved back to processing",
+   "rows": 100,
+   "named": 100,
+   "as": {
+    "not finished": 100
+   }
+  },
+  {
+   "error": "address cleared",
+   "rows": 100,
+   "named": 100,
+   "as": {
+    "impossible": 100
+   }
+  },
+  {
+   "error": "network identifier entered before the transfer was sent",
+   "rows": 100,
+   "named": 100,
+   "as": {
+    "impossible": 100
+   }
+  },
+  {
+   "error": "network identifier cleared",
+   "rows": 100,
+   "named": 100,
+   "as": {
+    "incomplete": 100
+   }
+  },
+  {
+   "error": "stuck transaction closed by hand",
+   "rows": 100,
+   "named": 80,
+   "as": {
+    "incomplete": 80
+   }
+  },
+  {
+   "error": "amount corrected",
+   "rows": 100,
+   "named": 0,
+   "as": {}
+  },
+  {
+   "error": "network identifier replaced",
+   "rows": 100,
+   "named": 0,
+   "as": {}
+  },
+  {
+   "error": "outcome changed from completed to failed",
+   "rows": 100,
+   "named": 0,
+   "as": {}
+  }
+ ],
+ "newlyNamed": 0
+}

@@ -1,0 +1,52 @@
+[
+ {
+  "case": "untouched: completed",
+  "change": null,
+  "finding": null
+ },
+ {
+  "case": "untouched: failed before it was sent",
+  "change": null,
+  "finding": null
+ },
+ {
+  "case": "status reset for a retry",
+  "change": "status = 'pending'",
+  "finding": "impossible"
+ },
+ {
+  "case": "address cleared",
+  "change": "payment_address = NULL",
+  "finding": "impossible"
+ },
+ {
+  "case": "network identifier entered before the transfer was sent",
+  "change": "txid = 'by-hand'",
+  "finding": "impossible"
+ },
+ {
+  "case": "network identifier cleared",
+  "change": "txid = NULL",
+  "finding": "incomplete"
+ },
+ {
+  "case": "closed by hand",
+  "change": "status = 'completed'",
+  "finding": "incomplete"
+ },
+ {
+  "case": "amount corrected",
+  "change": "crypto_amount = 1400",
+  "finding": null
+ },
+ {
+  "case": "network identifier replaced",
+  "change": "txid = 'other'",
+  "finding": null
+ },
+ {
+  "case": "outcome swapped to failed",
+  "change": "status = 'failed'",
+  "finding": null
+ }
+]

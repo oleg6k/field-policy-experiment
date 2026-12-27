@@ -6,6 +6,7 @@
  * A  save            find by key in application code, then insert or update every column (no uniqueness)
  * B  overwrite       unique key, INSERT .. ON CONFLICT DO UPDATE SET every column = EXCLUDED
  * E  guarded         the same upsert, applied only when the event is newer than the row; keeps non-null values
+ * F  per-field guard the same key; the timestamp check moved from the row to each field
  * C  checks          unique key, read, per-field checks in application code, write (non-atomic)
  * C2 checks, locked  the same checks under SELECT .. FOR UPDATE
  * D  derived         one upsert derived from the policy map
@@ -52,6 +53,10 @@ const STEP_MS = 100
 const DUPLICATED = 0.3   // share of deliveries that are repeated
 const COMPACT = Number(process.env.COMPACT ?? 0.2) // share of later events that are compact callbacks without txid and address
 const REPLAYED = 0.2     // share of entities whose history is later reprocessed by a newer mapper
+/** SAME_TIME=1: the source clock is coarse, so steps 1–2 and steps 3–4 carry the same update time. */
+const SAME_TIME = process.env.SAME_TIME === '1'
+/** REPLAY_NEWER=1: the reprocessing stamps every event 1 ms later than the original. */
+const REPLAY_NEWER = process.env.REPLAY_NEWER === '1'
 
 export function entities(n: number, r: Rng): Entity[] {
   const out: Entity[] = []
@@ -65,7 +70,7 @@ export function entities(n: number, r: Rng): Entity[] {
     const broadcast = kind < 0.9 // one failed transaction in two fails before it is broadcast
     let step = 0
     const e = (status: Status, a: string | null, t: string | null): Snapshot =>
-      ({ amount, createdAt, updatedAt: createdAt + (++step) * STEP_MS, txid: t, address: a, status })
+      ({ amount, createdAt, updatedAt: createdAt + (SAME_TIME ? Math.ceil(++step / 2) : ++step) * STEP_MS, txid: t, address: a, status })
     const events = [e('pending', null, null), e('pending', address, null)]
     if (broadcast) events.push(e('processing', address, txid))
     events.push(e(terminal, address, broadcast ? txid : null))
@@ -111,7 +116,7 @@ function live(es: Entity[], r: Rng): Job[] {
 function replay(es: Entity[], r: Rng): Job[] {
   if (ORDERED) return []
   return es.filter(() => r.next() < REPLAYED)
-    .flatMap(en => en.events.map(s => ({ id: en.id, row: toWrite(en.id, { ...s, amount: en.amountV2 }) })))
+    .flatMap(en => en.events.map(s => ({ id: en.id, row: toWrite(en.id, { ...s, amount: en.amountV2, updatedAt: s.updatedAt + (REPLAY_NEWER ? 1 : 0) }) })))
 }
 
 // ---------- write strategies
@@ -189,6 +194,19 @@ export const STRATEGIES: Record<string, Apply> = {
         payment_address = COALESCE(EXCLUDED.payment_address, ${TABLE}.payment_address),
         status = EXCLUDED.status
       WHERE EXCLUDED.source_updated_at > ${TABLE}.source_updated_at`, flat(w))
+  },
+
+  /** The guard of E moved from the row to each field: a newer event sets amount and status, a stored value is kept. */
+  F_per_field_guard: async (c, w) => {
+    const newer = `EXCLUDED.source_updated_at > ${TABLE}.source_updated_at`
+    await c.query(`INSERT INTO ${TABLE} ${COLS} VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+      ON CONFLICT (source_type, source_external_id) DO UPDATE SET
+        crypto_amount = CASE WHEN ${newer} THEN EXCLUDED.crypto_amount ELSE ${TABLE}.crypto_amount END,
+        source_created_at = CASE WHEN ${newer} THEN EXCLUDED.source_created_at ELSE ${TABLE}.source_created_at END,
+        source_updated_at = GREATEST(${TABLE}.source_updated_at, EXCLUDED.source_updated_at),
+        txid = COALESCE(${TABLE}.txid, EXCLUDED.txid),
+        payment_address = COALESCE(${TABLE}.payment_address, EXCLUDED.payment_address),
+        status = CASE WHEN ${newer} THEN EXCLUDED.status ELSE ${TABLE}.status END`, flat(w))
   },
 
   C_checks_in_app: checksInApp(false),

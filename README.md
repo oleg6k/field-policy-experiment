@@ -37,6 +37,7 @@ Every field of an entity gets one of six mutation policies. From the policy map 
 | Find, then save | `A_save` | Find by key in application code, then insert or update every column. Nothing declares uniqueness |
 | Overwriting upsert | `B_overwrite_upsert` | Unique key, `INSERT .. ON CONFLICT DO UPDATE SET` every column `= EXCLUDED` |
 | Timestamp-guarded upsert | `E_guarded_upsert` | The same upsert, applied only when the event is newer than the row; a value the event does not carry keeps the stored one |
+| Per-field timestamp check | `F_per_field_guard` | The same comparison moved from the row to each field: a newer event sets the amount and the status, a stored address or identifier is never replaced |
 | Checks in code | `C_checks_in_app` | Unique key; read, per-field checks in application code, write what changed (non-atomic) |
 | Checks in code, row lock | `C2_checks_in_app_locked` | The same checks under `SELECT .. FOR UPDATE` |
 | Derived upsert | `D_derived_upsert` | One upsert derived from the policy map |
@@ -80,6 +81,20 @@ In the main run the events are spread over the whole run in random order, which 
 ## One instance, one handler (`INSTANCES=1 HANDLERS=1`): `results-single-instance.json`
 
 The defects of the overwriting ways and of the timestamp guard come from order and from compact callbacks. They need no concurrency. With one instance that handles one event at a time the correct counts are 154–198 for find-then-save and for the overwriting upsert, and 894–909 for the timestamp-guarded upsert, the same as with four instances.
+
+## Per-field timestamp check (`SAME_TIME=1`, `REPLAY_NEWER=1`): `results-per-field*.json`, `results-same-time.json`, `results-replay-newer.json`
+
+The per-field timestamp check is correct on the main workload, so two more modes separate it from the derived upsert. `SAME_TIME=1` gives steps 1–2 and steps 3–4 the same update time, as a coarse source clock does. `REPLAY_NEWER=1` makes the reprocessing stamp every event 1 ms later than the original. Correct transactions per 1,000, range across 5 runs:
+
+| Mode | Timestamp-guarded upsert | Per-field timestamp check | Derived upsert |
+| --- | --- | --- | --- |
+| Spread out | 894–909 | 1,000 | 1,000 |
+| In bursts (`BURST=1`) | 892–913 | 1,000 | 1,000 |
+| Reprocessing mixed into live delivery (`INTERLEAVED=1`) | 808–839 | 898–918 | 899–917 |
+| Same update time for adjacent steps (`SAME_TIME=1`) | 441–475 | 541–564 | 1,000 |
+| Reprocessing 1 ms newer (`REPLAY_NEWER=1`) | 707–741 | 782–813 | 1,000 |
+
+With the same time the check cannot order two steps, and 436–459 transactions keep the wrong status. With the newer reprocessing it takes the rounded amount in 187–218. On ordered delivery it is correct in all 1,000, with one instance and with four (`results-per-field-ordered-single.json`, `results-per-field-ordered-instances.json`).
 
 ## Refuse or merge (`npm run refuse-or-merge`)
 
@@ -309,6 +324,8 @@ INTERLEAVED=1 npx tsx src/run-all.ts 5 1000 # reprocessing mixed into live deliv
 BURST=1 npx tsx src/run-all.ts 5 1000       # events of one transaction delivered together
 INSTANCES=1 HANDLERS=1 ONLY=A_save,B_overwrite_upsert,E_guarded_upsert npx tsx src/run-all.ts 5 1000
 COMPACT=0.5 ONLY=B_overwrite_upsert,E_guarded_upsert,D_derived_upsert npx tsx src/run-all.ts 5 1000  # another share of compact callbacks
+SAME_TIME=1 ONLY=E_guarded_upsert,F_per_field_guard,D_derived_upsert npx tsx src/run-all.ts 5 1000  # adjacent steps share one update time
+REPLAY_NEWER=1 ONLY=E_guarded_upsert,F_per_field_guard,D_derived_upsert npx tsx src/run-all.ts 5 1000  # reprocessing stamps 1 ms later
 ONLY=D_derived_upsert npx tsx src/run-all.ts 1 1000
 # OUT=file.json sets the output file (default results.json)
 npm run converge                            # order independence, with counterexamples

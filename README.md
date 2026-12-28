@@ -1,8 +1,8 @@
 # Field policy experiment
 
-Companion code for the article *"Field Lifecycles as a Design Basis for Concurrent Systems"*
+Companion code for the article *"Field Lifecycles as a Design Basis for Concurrent Systems"* (preprint: [doi:10.5281/zenodo.25701023](https://doi.org/10.5281/zenodo.25701023))
 
-Every field of an entity gets one of six mutation policies. From the policy map the code derives the uniqueness constraint, the upsert statement, the types of the write interface and a database trigger. The experiment then writes the same entity in six ways under duplicated, reordered, concurrent and replayed events and counts what is left of the data.
+Every field of an entity gets one of six mutation policies. From the policy map the code derives the uniqueness constraint, the upsert statement, the types of the write interface and a database trigger. The experiment then writes the same entity in seven ways under duplicated, reordered, concurrent and replayed events and counts what is left of the data.
 
 | Policy | Meaning | In the upsert | In the write interface |
 |---|---|---|---|
